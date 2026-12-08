@@ -1,0 +1,144 @@
+.whysaboo-section {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  padding: 92px 0 84px;
+}
+
+.whysaboo-top {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: start;
+  gap: 32px;
+}
+
+.whysaboo-eyebrow {
+  color: #8b857c;
+  margin-top: 6px;
+}
+
+.whysaboo-title {
+  font-family: var(--font-serif);
+  font-size: 62px;
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.whysaboo-title-white {
+  color: #ffffff;
+}
+
+.whysaboo-title-muted {
+  color: #7d7770;
+}
+
+.whysaboo-grid {
+  margin-top: 64px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.whysaboo-item {
+  padding: 36px 28px 18px 26px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.whysaboo-item:first-child {
+  padding-left: 0;
+}
+
+.whysaboo-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.whysaboo-number {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-coral);
+  margin-bottom: 42px;
+}
+
+.whysaboo-item-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+}
+
+.whysaboo-item-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #9c968e;
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .whysaboo-top {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .whysaboo-title {
+    font-size: 48px;
+  }
+
+  .whysaboo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .whysaboo-item {
+    padding: 28px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .whysaboo-item:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .whysaboo-item:nth-child(even) {
+    border-right: none;
+  }
+
+  .whysaboo-item:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .whysaboo-section {
+    padding: 64px 0;
+  }
+
+  .whysaboo-title {
+    font-size: 38px;
+  }
+
+  .whysaboo-grid {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+  }
+
+  .whysaboo-item {
+    padding: 24px 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .whysaboo-item:nth-last-child(-n + 2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .whysaboo-item:last-child {
+    border-bottom: none;
+  }
+
+  .whysaboo-number {
+    margin-bottom: 20px;
+  }
+}

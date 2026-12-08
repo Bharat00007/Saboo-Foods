@@ -1,0 +1,135 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(31, 28, 25, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 20px;
+  max-width: 680px;
+  width: 100%;
+  padding: 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-light);
+  background: #ffffff;
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background-color: var(--bg-story);
+}
+
+.modal-product-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.modal-product-media {
+  background-color: var(--bg-card-beige);
+  border-radius: 14px;
+  height: 280px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-product-img {
+  max-height: 230px;
+  width: auto;
+  object-fit: contain;
+}
+
+.modal-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-coral);
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--color-ink);
+  margin: 0 0 12px 0;
+}
+
+.modal-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin: 0 0 16px 0;
+}
+
+.modal-meta {
+  font-size: 12.5px;
+  color: var(--color-ink-subtle);
+  margin: 0 0 22px 0;
+}
+
+.modal-reel-card {
+  max-width: 440px;
+  text-align: center;
+}
+
+.modal-reel-stage {
+  background-color: var(--bg-video-placeholder);
+  border-radius: 14px;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.modal-reel-play {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+}
+
+.modal-reel-note {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .modal-product-grid {
+    grid-template-columns: 1fr;
+  }
+}

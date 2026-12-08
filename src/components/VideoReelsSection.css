@@ -1,0 +1,131 @@
+.reels-section {
+  background-color: var(--bg-cream);
+  padding: 68px 0 80px;
+}
+
+.reels-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.reels-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #d99b9b;
+  background-color: transparent;
+  color: var(--color-coral);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.reels-nav-btn:hover {
+  background-color: var(--color-coral);
+  border-color: var(--color-coral);
+  color: #ffffff;
+}
+
+.reels-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 209px));
+  gap: 21px;
+  width: 100%;
+  justify-content: center;
+}
+
+.reel-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(31, 28, 25, 0.04);
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reel-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(31, 28, 25, 0.08);
+}
+
+.reel-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-coral);
+}
+
+.reel-thumb {
+  background-color: var(--bg-video-placeholder);
+  height: 318px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reel-play-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.18s ease;
+}
+
+.reel-card:hover .reel-play-btn {
+  transform: scale(1.08);
+}
+
+.reel-footer {
+  padding: 13px 12px;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.reel-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #3e3a35;
+}
+
+@media (max-width: 1120px) {
+  .reels-grid {
+    grid-template-columns: repeat(3, minmax(0, 220px));
+  }
+
+  .reel-card:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .reels-section {
+    padding: 48px 0 56px;
+  }
+
+  .reels-wrapper {
+    gap: 12px;
+  }
+
+  .reels-grid {
+    grid-template-columns: repeat(2, minmax(0, 200px));
+    gap: 14px;
+  }
+
+  .reel-card:nth-child(n + 3) {
+    display: none;
+  }
+
+  .reel-thumb {
+    height: 250px;
+  }
+}

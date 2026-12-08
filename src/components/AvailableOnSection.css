@@ -1,0 +1,68 @@
+.available-section {
+  background-color: var(--bg-available);
+  padding: 58px 0 68px;
+}
+
+.available-title {
+  font-family: var(--font-serif);
+  font-size: 31px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--color-ink);
+  margin: 0 0 42px 0;
+}
+
+.available-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 72px;
+  flex-wrap: wrap;
+}
+
+.available-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.available-logo-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.88;
+}
+
+.available-logo-img {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+.available-logo-amazon {
+  height: 48px;
+  margin-top: 8px;
+}
+
+.available-logo-flipkart {
+  height: 44px;
+}
+
+.available-logo-zepto {
+  height: 60px;
+}
+
+@media (max-width: 768px) {
+  .available-section {
+    padding: 46px 0 54px;
+  }
+
+  .available-title {
+    font-size: 26px;
+    margin-bottom: 30px;
+  }
+
+  .available-logos {
+    gap: 32px 44px;
+  }
+}

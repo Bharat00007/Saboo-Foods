@@ -1,0 +1,31 @@
+:root {
+  /* Fonts */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Background Colors */
+  --bg-header: #fffdf7;
+  --bg-hero: #fffdf8;
+  --bg-marquee: #fffefe;
+  --bg-white: #ffffff;
+  --bg-cream: #fffcef;
+  --bg-available: #fffdf8;
+  --bg-story: #f7f4ed;
+  --bg-dark: #27231f;
+  --bg-contact: #fffacd;
+  --bg-card-beige: #f8f0dd;
+  --bg-video-placeholder: #e7e0d7;
+
+  /* Brand & Text Colors */
+  --color-ink: #1f1c19;
+  --color-ink-muted: #6c6760;
+  --color-ink-subtle: #8b857c;
+  --color-coral: #cf5151;
+  --color-coral-hover: #b84242;
+  --color-border-light: #ebe7de;
+  --color-border-pill: #d9d4ca;
+
+  /* Layout */
+  --container-max: 1205px;
+  --header-height: 76px;
+}
