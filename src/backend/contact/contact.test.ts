@@ -13,6 +13,12 @@ interface SentMail {
   html: string;
 }
 
+const LIVE_LAUNCH_CONFIG = {
+  comingSoonEnabled: false,
+  launchDateTime: null,
+  timezone: 'Asia/Kolkata' as const,
+};
+
 function createMockTransporter(shouldFail = false): {
   transporter: Transporter;
   sent: SentMail[];
@@ -53,7 +59,7 @@ async function postContact(
 
 test('POST /api/contact sends valid enquiry with Reply-To and escaped HTML', async () => {
   const { transporter, sent } = createMockTransporter(false);
-  const app = createApp({ transporter });
+  const app = createApp({ transporter, launchConfig: LIVE_LAUNCH_CONFIG });
   const server = app.listen(0);
 
   try {
@@ -85,7 +91,7 @@ test('POST /api/contact sends valid enquiry with Reply-To and escaped HTML', asy
 
 test('POST /api/contact rejects invalid email, invalid phone, empty fields, and header injection', async () => {
   const { transporter, sent } = createMockTransporter(false);
-  const app = createApp({ transporter });
+  const app = createApp({ transporter, launchConfig: LIVE_LAUNCH_CONFIG });
   const server = app.listen(0);
 
   try {
@@ -148,7 +154,10 @@ test('POST /api/contact rejects invalid email, invalid phone, empty fields, and 
 
 test('POST /api/contact silently drops honeypot spam and handles SMTP failure safely', async () => {
   const spamMock = createMockTransporter(false);
-  const spamApp = createApp({ transporter: spamMock.transporter });
+  const spamApp = createApp({
+    transporter: spamMock.transporter,
+    launchConfig: LIVE_LAUNCH_CONFIG,
+  });
   const spamServer = spamApp.listen(0);
 
   try {
@@ -167,7 +176,10 @@ test('POST /api/contact silently drops honeypot spam and handles SMTP failure sa
   }
 
   const failMock = createMockTransporter(true);
-  const failApp = createApp({ transporter: failMock.transporter });
+  const failApp = createApp({
+    transporter: failMock.transporter,
+    launchConfig: LIVE_LAUNCH_CONFIG,
+  });
   const failServer = failApp.listen(0);
 
   try {
@@ -188,7 +200,7 @@ test('POST /api/contact silently drops honeypot spam and handles SMTP failure sa
 
 test('POST /api/contact enforces rate limiting after 5 requests from same IP', async () => {
   const { transporter } = createMockTransporter(false);
-  const app = createApp({ transporter });
+  const app = createApp({ transporter, launchConfig: LIVE_LAUNCH_CONFIG });
   const server = app.listen(0);
 
   try {
