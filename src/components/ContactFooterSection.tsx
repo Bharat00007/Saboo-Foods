@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, ChevronDown } from 'lucide-react';
+import { submitContactEnquiry } from '@/api/contactApi';
 import { ENQUIRY_TYPES } from '@/data/siteData';
 import './ContactFooterSection.css';
 
@@ -7,33 +8,104 @@ interface ContactFooterSectionProps {
   prefilledMessage?: string;
 }
 
+const INDIAN_PHONE_REGEX = /^(?:\+91|91|0)?[6-9]\d{9}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
   prefilledMessage,
 }) => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [interest, setInterest] = useState('');
+  const [enquiryType, setEnquiryType] = useState('');
   const [message, setMessage] = useState('');
+  const [companyFax, setCompanyFax] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
     if (prefilledMessage) {
       setMessage(prefilledMessage);
-      setInterest('Product Information');
+      setEnquiryType('Product Information');
       setSubmitted(false);
+      setError('');
     }
   }, [prefilledMessage]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const validateForm = (): string | null => {
+    const trimmedName = name.trim();
+    const cleanedPhone = phone.replace(/[\s\-()]/g, '');
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || trimmedName.length < 2) {
+      return 'Please enter your full name.';
+    }
+    if (!INDIAN_PHONE_REGEX.test(cleanedPhone)) {
+      return 'Please enter a valid 10-digit Indian mobile number (+91).';
+    }
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      return 'Please enter a valid email address.';
+    }
+    if (!enquiryType) {
+      return 'Please select an enquiry type.';
+    }
+    if (!trimmedMessage || trimmedMessage.length < 5) {
+      return 'Please enter your message (at least 5 characters).';
+    }
+    return null;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) {
-      setError('Please enter your name and email address.');
+    if (isSubmitting) return;
+
+    const validationError = validateForm();
+    if (validationError) {
+      setError(validationError);
       return;
     }
+
     setError('');
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const { ok, data } = await submitContactEnquiry({
+        name: name.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        enquiryType,
+        message: message.trim(),
+        companyFax,
+      });
+
+      if (!ok) {
+        const firstFieldError = data?.errors
+          ? Object.values(data.errors)[0]
+          : undefined;
+        setError(
+          firstFieldError ||
+            data?.message ||
+            'Unable to send your enquiry right now. Please try again.'
+        );
+        return;
+      }
+
+      setName('');
+      setPhone('');
+      setEmail('');
+      setEnquiryType('');
+      setMessage('');
+      setCompanyFax('');
+      setSubmitted(true);
+    } catch {
+      setError(
+        'Network error while sending your enquiry. Please check your connection and try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -65,19 +137,15 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
                 <CheckCircle2 size={36} className="contact-success-icon" />
                 <h3 className="contact-success-title">Enquiry received</h3>
                 <p className="contact-success-text">
-                  Thank you, {name}. Our team will review your message and get
-                  back to you at {email} shortly.
+                  Thank you for reaching out. Our team has received your enquiry
+                  and will get back to you shortly.
                 </p>
                 <button
                   type="button"
                   className="btn-coral"
                   onClick={() => {
                     setSubmitted(false);
-                    setName('');
-                    setPhone('');
-                    setEmail('');
-                    setInterest('');
-                    setMessage('');
+                    setError('');
                   }}
                 >
                   Send another enquiry
@@ -85,6 +153,19 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
               </div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit} noValidate>
+                <div className="honeypot-field" aria-hidden="true">
+                  <label htmlFor="company-fax">Company Fax</label>
+                  <input
+                    id="company-fax"
+                    name="companyFax"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={companyFax}
+                    onChange={(e) => setCompanyFax(e.target.value)}
+                  />
+                </div>
+
                 <div className="form-row-two">
                   <div className="form-field">
                     <label htmlFor="enquiry-name" className="form-label">
@@ -92,6 +173,7 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
                     </label>
                     <input
                       id="enquiry-name"
+                      name="name"
                       type="text"
                       className="form-input"
                       placeholder="Full name"
@@ -107,11 +189,13 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
                     </label>
                     <input
                       id="enquiry-phone"
+                      name="phone"
                       type="tel"
                       className="form-input"
                       placeholder="+91"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
+                      required
                     />
                   </div>
                 </div>
@@ -122,6 +206,7 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
                   </label>
                   <input
                     id="enquiry-email"
+                    name="email"
                     type="email"
                     className="form-input"
                     placeholder="you@company.com"
@@ -138,9 +223,11 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
                   <div className="select-wrap">
                     <select
                       id="enquiry-type"
+                      name="enquiryType"
                       className="form-input form-select"
-                      value={interest}
-                      onChange={(e) => setInterest(e.target.value)}
+                      value={enquiryType}
+                      onChange={(e) => setEnquiryType(e.target.value)}
+                      required
                     >
                       <option value="">Select an enquiry type</option>
                       {ENQUIRY_TYPES.map((type) => (
@@ -159,19 +246,29 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
                   </label>
                   <textarea
                     id="enquiry-message"
+                    name="message"
                     className="form-input form-textarea"
                     placeholder="Tell us how we can help"
                     rows={3}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
+                    required
                   />
                 </div>
 
-                {error && <p className="form-error">{error}</p>}
+                {error && (
+                  <p className="form-error" role="alert">
+                    {error}
+                  </p>
+                )}
 
                 <div className="form-submit-row">
-                  <button type="submit" className="btn-coral form-submit-btn">
-                    <span>Send enquiry</span>
+                  <button
+                    type="submit"
+                    className="btn-coral form-submit-btn"
+                    disabled={isSubmitting}
+                  >
+                    <span>{isSubmitting ? 'Sending...' : 'Send enquiry'}</span>
                     <ArrowRight size={14} strokeWidth={2} />
                   </button>
                 </div>

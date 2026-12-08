@@ -1,202 +1,140 @@
-# Task: Develop a Pixel-Perfect Website from Figma PNG Design
+# Task: Complete Project Restructuring – Integrate Everything Inside src/
 
-Act as a senior frontend engineer and UI/UX implementation specialist. Your task is to develop a complete, production-quality website using **React + TypeScript**, based on the Figma design PNG that I will upload directly into this Antigravity conversation.
+I want to simplify the existing project architecture. Remove the separate root-level `server/` folder and integrate the server-side contact form functionality into the existing `src/` project structure.
 
-The uploaded PNG is the primary source of truth for the website's visual design. The project already contains an `assets` folder with all the original website assets, including images, icons, logos, illustrations, fonts, and other design resources.
+## 1. Remove Separate Server Directory
 
-## 1. First, Analyze the Design and Assets
+Completely eliminate the root-level `server/` directory.
 
-Before writing any code:
+Do not maintain:
+- Root-level `server/`
+- Root-level `dist-server/`
+- A separate backend project
+- A separate contact form application
+- Duplicate server configurations
 
-1. Carefully inspect the uploaded website PNG.
-2. Analyze the complete visual structure, layout, spacing, alignment, typography, colors, backgrounds, borders, shadows, and component dimensions.
-3. Identify all sections, navigation elements, buttons, cards, images, forms, and other UI components.
-4. Inspect the existing `assets` folder and identify the correct assets corresponding to the PNG.
-5. Identify available fonts, image variations, icons, and other resources.
-6. Understand the complete page hierarchy and component relationships.
+Before removing anything, inspect all existing files and migrate any required functionality.
 
-Do not start implementation before understanding the design and available assets.
+## 2. Target Project Structure
 
-## 2. Technology Stack
+Organize the application approximately as follows:
 
-Use the following technology stack:
+```text
+project/
+├── assets/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── pages/
+│   ├── layouts/
+│   ├── hooks/
+│   ├── api/
+│   ├── backend/
+│   │   ├── contact/
+│   │   ├── email/
+│   │   └── config/
+│   ├── types/
+│   ├── utils/
+│   ├── styles/
+│   └── main.tsx
+├── dist/
+├── node_modules/
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
 
-- React
-- TypeScript
-- Vite
-- Modern CSS (CSS Modules or a well-organized global CSS architecture)
-- React Router if multiple pages are required
-- Lucide React only when an icon is not available in the provided assets
+This is a suggested structure. Preserve existing components and directories wherever possible.
 
-Use clean, reusable, maintainable, and scalable code.
+All server-only code must remain isolated inside `src/backend/` and must never be imported into browser-side React components or included in the frontend bundle.
 
-Do not use JavaScript in place of TypeScript.
+## 3. Contact Form Backend Integration
 
-## 3. Pixel-Perfect Design Implementation
+Move the existing Nodemailer and contact API implementation into:
 
-The most important requirement is visual accuracy.
+`src/backend/`
 
-Recreate the uploaded PNG as closely as technically possible.
+Use the existing Node.js, Express, TypeScript, and Nodemailer functionality.
 
-Strict requirements:
+Expose:
 
-- Maintain the exact layout and visual hierarchy.
-- Match the original spacing, margins, and padding.
-- Match font families, font sizes, font weights, and line heights.
-- Match all colors, gradients, borders, and shadows.
-- Maintain the exact image dimensions, positioning, and aspect ratios.
-- Reproduce button shapes, border radii, and component styling.
-- Maintain the same alignment and positioning of all elements.
-- Reproduce background patterns, decorative elements, and visual effects.
-- Preserve the original design's overall look and feel.
+`POST /api/contact`
 
-**IMPORTANT:** Do not redesign, modernize, simplify, or introduce your own UI/UX ideas. Do not change the design based on your personal preferences.
+Use the existing Google Workspace SMTP configuration:
 
-The uploaded PNG is the design reference, and the implementation must follow it.
+- SMTP: smtp.gmail.com
+- Port: 587
+- Sender: admin@saboofoods.com
+- Recipient: admin@saboofoods.com
+- Reply-To: Customer's submitted email.
 
-## 4. Use Existing Assets
+Do not introduce any third-party email delivery services.
 
-The `assets` folder already contains the website's original assets.
+## 4. Single Development Command
 
-You must:
+I want only one development command:
 
-- Reuse the existing logos, images, icons, illustrations, and other resources.
-- Use the correct image for each section.
-- Inspect image dimensions and aspect ratios before using them.
-- Use provided fonts wherever available.
-- Avoid replacing original assets with placeholders.
-- Avoid downloading random images from the internet.
-- Do not create duplicate assets unnecessarily.
-- Do not use emojis as substitutes for original icons.
+`npm run dev`
 
-If an asset is missing, use the closest existing resource and clearly document the missing asset.
+This command must automatically start both the React + Vite frontend and the integrated Node.js backend.
 
-## 5. Responsive Implementation
+Use the cleanest development orchestration possible, with Vite proxy configuration if the backend runs on a separate local port.
 
-The uploaded PNG represents the primary design reference, but the website must also work properly across different screen sizes.
+I must not need to execute another command or open another terminal manually.
 
-Implement responsive layouts for:
+Do not create another application or independent backend project.
 
-- Desktop
-- Laptop
-- Tablet
-- Mobile (Android and iOS)
+## 5. Build and Deployment
 
-Maintain the original desktop design as closely as possible.
+- Keep the frontend build output inside `dist/`.
+- Do not generate `dist-server/`.
+- Do not create a separate server build directory.
+- Keep server-only dependencies out of the browser bundle.
+- Ensure the backend can be deployed in a Node.js-compatible environment.
+- Preserve environment variable security.
+- Keep `.env` excluded from Git.
 
-For smaller screens, intelligently adapt the layout without changing the website's original design language, colors, typography, or visual identity.
+Important: Do not assume Vite can execute Nodemailer directly in browser code. The SMTP functionality must execute in Node.js.
 
-Prevent:
-- Horizontal overflow
-- Broken layouts
-- Overlapping elements
-- Distorted images
-- Text clipping
-- Inconsistent spacing
+## 6. Package Configuration
 
-## 6. Functional Implementation
+Inspect the existing `package.json` and installed dependencies.
 
-Do not build a static screenshot replica.
+Modify scripts only as necessary.
 
-Implement all visible interactive elements wherever applicable:
+The only development command I should need is:
 
-- Navigation menus
-- Buttons
-- Dropdowns
-- Tabs
-- Forms
-- Search functionality
-- Cards and clickable elements
-- Modals and popups
-- Mobile navigation
-- Hover and focus states
-- Page navigation
+`npm run dev`
 
-If a backend or API is not provided, use clean mock data only where necessary and keep the implementation structured for future API integration.
+Do not introduce unnecessary scripts, packages, or build systems.
 
-Do not invent additional features that are not represented in the design.
+## 7. Cleanup and Verification
 
-## 7. Project Architecture
+After restructuring:
 
-First inspect the existing project structure.
+1. Remove the root-level `server/` directory after migrating its required code.
+2. Remove obsolete `dist-server/` configuration and output.
+3. Remove references to the old server directory.
+4. Preserve all existing frontend functionality.
+5. Verify the contact form still works.
+6. Verify SMTP integration.
+7. Verify TypeScript compilation.
+8. Verify the frontend build.
+9. Verify the browser bundle contains no SMTP credentials or Node-only modules.
+10. Confirm that `npm run dev` starts the complete development environment.
 
-If the project is empty, establish a professional structure similar to:
+## Final Requirements
 
-src/
-  assets/
-  components/
-  pages/
-  layouts/
-  hooks/
-  services/
-  types/
-  utils/
-  styles/
-  routes/
+I want:
+- One React + TypeScript project.
+- All application source code organized inside `src/`.
+- No root-level `server/` directory.
+- No `dist-server/`.
+- No separate backend project.
+- One `.env` file.
+- One development command: `npm run dev`.
 
-public/
-assets/
-
-Keep components modular and reusable. Avoid putting the entire website into a single component.
-
-Do not delete, overwrite, or unnecessarily reorganize existing project files.
-
-## 8. Performance and Code Quality
-
-- Use optimized React components.
-- Avoid unnecessary re-renders.
-- Lazy-load images where appropriate.
-- Use proper TypeScript interfaces and types.
-- Avoid unnecessary dependencies.
-- Follow accessible HTML semantics.
-- Add appropriate alt attributes.
-- Ensure there are no console errors.
-- Ensure there are no TypeScript errors.
-- Ensure all assets load correctly.
-- Keep the code clean and maintainable.
-
-## 9. Visual Testing and Comparison
-
-After implementation:
-
-1. Run the website locally.
-2. Open it in the browser using Antigravity's browser capabilities.
-3. Compare the actual website against the uploaded PNG.
-4. Check spacing, sizing, alignment, typography, colors, and image positioning.
-5. Identify visual differences.
-6. Fix the differences.
-7. Repeat the comparison until the implementation closely matches the reference.
-
-Do not consider the task complete simply because the website renders successfully.
-
-Visual accuracy is a major acceptance criterion.
-
-## 10. Important Development Instructions
-
-- The uploaded PNG is the final visual reference.
-- The existing `assets` folder is the source of original website assets.
-- React + TypeScript is mandatory.
-- Do not use Shopify, WordPress, or other website builders.
-- Do not use generic templates.
-- Do not introduce unrelated design elements.
-- Do not use placeholder images when original assets exist.
-- Do not change the original design.
-- Do not stop after creating the homepage if the PNG represents additional pages or sections.
-- Preserve the existing project configuration wherever possible.
-
-## 11. Final Deliverables
-
-Once development is complete, provide:
-
-1. Fully implemented React + TypeScript website.
-2. Clean and organized project structure.
-3. All original assets correctly integrated.
-4. Responsive desktop, tablet, and mobile layouts.
-5. Functional interactive components.
-6. Successful production build.
-7. Summary of implemented pages and components.
-8. List of any missing assets or incomplete functionality.
-
-**FINAL PRIORITY: DESIGN ACCURACY FIRST, FUNCTIONALITY SECOND, CODE QUALITY THIRD.**
-
-Study the uploaded PNG and existing assets carefully, then implement the website to match the reference as closely as possible. Do not make independent design decisions that conflict with the provided reference.
+Do not rewrite the entire project. Inspect, migrate, restructure, and clean up the existing implementation while preserving the website's design and functionality.

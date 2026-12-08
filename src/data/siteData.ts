@@ -219,9 +219,9 @@ export const WHY_SABOO_BENEFITS: BenefitItem[] = [
 ];
 
 export const ENQUIRY_TYPES: string[] = [
-  'Retail & Distribution',
-  'Dealership Enquiry',
-  'Bulk / HoReCa Orders',
-  'Export Enquiry',
   'Product Information',
+  'Retail Availability',
+  'Dealership',
+  'Distribution Enquiry',
+  'Other',
 ];
