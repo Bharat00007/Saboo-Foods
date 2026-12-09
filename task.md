@@ -1,245 +1,250 @@
-# Saboo Foods Website – Responsive Optimization, Launch Cleanup & Our Story Page
+# URGENT: Complete Responsive Fix – Saboo Foods Website
 
-Work on the existing Saboo Foods website project. First inspect the complete project structure, existing implementation, routes, components, styles, assets, and configuration. Then implement the requirements below carefully.
+I need you to fix the responsiveness of the existing Saboo Foods website completely. This is a high-priority task. The website is already live, and the current mobile experience is broken.
 
-## 1. Remove the Coming Soon Page Completely
+I have attached a screenshot from an Android phone showing the exact problem. Inspect that screenshot and use it as a reference for identifying and fixing the issue.
 
-The website has already officially launched. Remove the Coming Soon experience and make the actual website accessible to all visitors.
+**Do not just provide recommendations or a report. Inspect the existing code, implement the fixes, run the website, test it at different screen sizes, and resolve the issues you find.**
 
-Requirements:
-- Remove the Coming Soon page and its route.
-- Remove all Coming Soon redirects, conditional rendering, access restrictions, countdown timers, and launch-date checks.
-- Remove the `comingSoonEnabled` and `launchDateTime` logic wherever it is used.
-- Remove any server-side, middleware, hosting, or routing restrictions that prevent visitors from accessing the actual website.
-- Ensure the homepage loads directly when someone visits the domain.
-- Ensure every existing page is accessible through its normal URL, including direct navigation, refresh, and bookmarked links.
-- Remove Coming Soon-specific components, styles, and unused code only after confirming they are no longer referenced.
-- Do not delete or modify unrelated website functionality, content, assets, or data.
+## 1. CRITICAL: Fix the Mobile Navbar First
 
-**Important:** Do not replace the Coming Soon page with another temporary page. The real, fully functional Saboo Foods website must be publicly accessible.
+The current navbar has a serious mobile responsiveness problem.
 
-## 2. Complete Website Responsiveness
+In the attached Android screenshot:
+- The Saboo Foods logo and brand name occupy too much horizontal space.
+- The "Make an enquiry" button is cut off on the right side.
+- The hamburger menu icon is not visible.
+- The navigation layout does not adapt correctly to the mobile screen width.
+- The navbar appears to retain a desktop-style layout on a mobile device.
 
-I have already provided a prompt for responsive design. Now implement and verify the responsiveness across the entire existing website.
+### Required mobile navbar behavior
 
-Do not limit the work to the homepage. Audit every existing page, section, component, and interaction.
+For mobile screen sizes:
 
-Pages and components to check include:
+1. Display the Saboo Foods logo and brand name properly.
+2. Display a clearly visible hamburger menu icon on the right.
+3. Hide the desktop navigation links.
+4. Do not allow the enquiry button to push the logo or hamburger icon outside the viewport.
+5. The logo must maintain its original proportions without becoming excessively large.
+6. Keep the navbar within 100% of the available screen width.
+7. Add appropriate horizontal padding.
+8. Ensure the hamburger icon is vertically and horizontally aligned.
+9. Ensure there is no horizontal scrolling.
+10. Keep the navbar sticky or fixed only if that is how the existing design works.
+
+### Hamburger menu functionality
+
+The hamburger icon must actually work.
+
+When tapped:
+- Open a clean mobile navigation drawer or dropdown.
+- Display the existing website navigation links.
+- Include Home, Our Story, Products, and Contact or the corresponding existing routes.
+- Include the "Make an enquiry" action in the mobile menu.
+- Allow users to close the menu using a close icon.
+- Close the menu after selecting a navigation link.
+- Close the menu when the user taps outside it, where appropriate.
+- Prevent background scrolling while an overlay drawer is open.
+- Ensure the menu appears above page content and is not hidden behind other elements.
+- Support touch interactions on Android and iOS.
+
+Do not create a decorative hamburger icon that does nothing. It must be fully functional.
+
+### Desktop navbar
+
+For desktop and large laptop screens:
+- Preserve the existing desktop navbar design.
+- Keep the existing logo, navigation, spacing, and enquiry button.
+- Do not unnecessarily change the desktop appearance.
+- Ensure the navigation does not overlap at smaller laptop widths.
+
+**Important:** Use a proper responsive breakpoint based on the actual space required by the navbar. Do not rely only on a standard breakpoint if the navigation starts overflowing earlier.
+
+## 2. Complete Responsive Audit of the Entire Website
+
+Do not fix only the navbar. Audit every page and section.
+
+Check:
 - Homepage
 - Header and navigation
 - Hero section
-- Product sections and product cards
-- Product detail pages, if present
+- Hero headings and paragraphs
+- Hero images and product images
+- Explore the range button
+- Meet Saboo Foods link
+- Product sections
+- Product cards and grids
 - Our Story page
 - About sections
-- Contact page and contact form
+- Contact page
+- Contact form
 - Footer
-- All dropdowns, menus, modals, and interactive elements
+- All buttons, links, dropdowns, menus, and overlays
 
-### Required device widths
+Every section must adapt correctly to the available screen size.
 
-Test the website at these viewport widths:
+## 3. Devices and Screen Sizes to Support
 
-- 320px
-- 360px
-- 375px
-- 390px
-- 430px
-- 600px
-- 768px
-- 1024px
-- 1280px
-- 1440px
-- 1920px
+Test the website across all of the following categories.
 
-Also test intermediate widths to identify layout-breaking transitions.
+### Mobile phones
 
-### Responsive requirements
+- iPhone SE
+- iPhone 13 / 14
+- iPhone 15 / 16
+- iPhone Pro Max
+- Android phones with 320px, 360px, 375px, 390px, 412px, and 430px widths
+- Small-screen Android devices
+- Large-screen Android devices
 
-- Mobile-first responsive implementation.
-- No horizontal scrolling or unintended overflow.
-- No overlapping, clipped, or hidden text.
-- Images must scale correctly without distortion.
-- Product grids must adapt naturally to available screen width.
-- Navigation must work properly on mobile, tablet, and desktop.
-- Use a suitable mobile navigation menu where necessary.
-- Typography, spacing, padding, and margins must adapt to different screen sizes.
-- Buttons and interactive elements must have comfortable touch targets.
-- Forms must fit smaller screens and remain easy to use.
-- Long headings and paragraphs must wrap correctly.
-- Footer columns must stack appropriately on mobile.
-- Maintain appropriate image aspect ratios and object positioning.
-- Ensure the layout looks intentional at both small and large screen sizes.
+### Tablets
 
-### Preserve the existing design
+- iPad Mini
+- iPad
+- iPad Pro
+- Android tablets
+- Portrait and landscape orientations
 
-This is extremely important:
+### Laptops and desktops
 
-- Do not redesign the website.
-- Do not change the existing brand identity.
-- Do not introduce new colors, fonts, visual effects, or unnecessary animations.
-- Do not replace existing images or assets with random alternatives.
-- Do not change the desktop design unnecessarily.
-- Preserve the original Figma-inspired visual appearance, spacing, typography, colors, imagery, and overall layout.
-- Make only the adjustments required to achieve a polished responsive experience.
+- MacBook Air
+- MacBook Pro
+- Windows laptops
+- 1280px laptop screens
+- 1366px laptop screens
+- 1440px desktop screens
+- 1920px desktop screens
+- Large external monitors
 
-Use CSS Grid, Flexbox, fluid sizing, appropriate breakpoints, and `clamp()` where useful. Avoid excessive fixed widths and heights that break on smaller screens.
+Test at these viewport widths as well:
 
-## 3. Create a Complete Our Story Page
+`320, 360, 375, 390, 412, 430, 600, 768, 820, 1024, 1280, 1366, 1440, 1600, 1920`
 
-Create a dedicated **Our Story** page using the following content as the source of truth.
+Also test intermediate widths, especially around responsive breakpoint transitions.
 
-The page must communicate the company's family-business legacy, its journey from 1953, its expansion into retail and food manufacturing, and the vision of the new generation.
+## 4. Homepage Hero Section – Fix the Mobile Layout
 
-Use the exact facts, names, dates, locations, and brand descriptions supplied below. Do not invent additional historical details, awards, achievements, claims, or milestones.
+The attached screenshot also shows the homepage hero section.
 
-### Page content
+Preserve the current design and improve its responsive behavior.
 
-**Page title: Our Story**
+Requirements:
+- The hero heading must fit within the screen.
+- Text must wrap naturally without clipping.
+- Maintain the intended typography and italic styling.
+- Paragraphs must have comfortable line spacing.
+- Buttons must fit without being cut off.
+- If two buttons cannot fit comfortably in one row, stack them or adjust their arrangement appropriately.
+- Product imagery must scale proportionally.
+- Images must not overflow the screen.
+- Maintain appropriate spacing between text, buttons, and images.
+- Avoid excessive empty space or cramped layouts.
 
-**Main heading: A Legacy of Trust. A Passion for Taste. A Vision for Tomorrow.**
+The mobile layout should look intentionally designed, not like a desktop layout squeezed into a phone.
 
-Our journey began in 1953 in Paratwada, Maharashtra, when our great-grandfather established Saboo Kirana, laying the foundation of a family business built on trust, quality, and customer relationships.
+## 5. Responsive Design Rules
 
-Carrying this legacy forward, the family expanded its business journey in 2018 with Saboo Mart, our second venture, which went on to become our leading retail business.
+Apply these rules consistently:
 
-But our vision was always bigger than wholesale and retail.
+- Use a mobile-first responsive approach.
+- Use Flexbox and CSS Grid appropriately.
+- Use fluid widths and `max-width` constraints.
+- Use `clamp()` for responsive typography where useful.
+- Avoid fixed widths that cause overflow.
+- Avoid fixed heights on content sections unless absolutely necessary.
+- Use responsive image sizing and appropriate `object-fit`.
+- Ensure buttons have comfortable touch targets.
+- Make forms usable on narrow screens.
+- Ensure text and images never overlap.
+- Account for iPhone safe areas and notches.
+- Ensure mobile navigation works in both portrait and landscape.
+- Ensure browser zoom and larger system text do not break the layout.
 
-We wanted to take our understanding of traditional Indian tastes beyond the shop shelves and bring them directly into people's homes. This vision inspired our journey into food packaging and manufacturing.
+Do not use arbitrary CSS overrides without understanding the existing styles. Check for conflicting media queries, excessive specificity, fixed dimensions, and incorrect positioning.
 
-We began with papad, celebrating the authentic flavours and traditions that have been part of Indian households for generations. Encouraged by its success, we took our next step into the ready-to-eat snacks category with Just 1 More, introducing delicious and crispy banana chips.
+## 6. Preserve the Existing Website Design
 
-### A New Generation. A New Vision.
+This is extremely important.
 
-Taking this family legacy into a new era is Mr. Yogesh Saboo, a 22-year-old entrepreneur who started his journey from Nagpur, Maharashtra.
+I do not want a redesign.
 
-With the vision and determination to build something of his own while honouring his family's entrepreneurial heritage, Yogesh founded Saboo Foods Nagpur and Just 1 More.
+- Preserve the existing Saboo Foods branding.
+- Preserve the logo and its original proportions.
+- Preserve the existing color palette.
+- Preserve the existing fonts and typography.
+- Preserve the existing button styles.
+- Preserve the existing desktop design.
+- Preserve existing product images and assets.
+- Preserve the original visual identity and Figma-inspired layout.
 
-His vision combines the trust of a business legacy built over decades with the ambition, innovation, and energy of a new generation.
+Only change what is necessary to make the website responsive and functional.
 
-Today, the journey continues — from a traditional kirana store to retail leadership, and from wholesale and retail to food manufacturing and packaged snacks.
+Do not introduce unnecessary animations, libraries, dependencies, or new design elements.
 
-We believe that great taste never goes out of tradition; it simply finds new ways to reach people.
+## 7. Functional Testing
 
-And this is just the beginning.
+After implementation, verify:
 
-### Our Brands, Our Promise
+- Hamburger icon appears at the correct mobile breakpoints.
+- Hamburger menu opens and closes.
+- Every mobile navigation link works.
+- Enquiry button works.
+- Header does not overflow.
+- No content is cut off.
+- No horizontal scrollbar appears.
+- Images load correctly.
+- Buttons remain clickable.
+- Contact form remains functional.
+- Our Story navigation works.
+- Footer remains properly aligned.
+- Desktop navigation remains unchanged.
 
-**Saboo Foods Nagpur**
+Test the website in browser-based device emulation and, where possible, verify actual mobile browser behavior.
 
-*The Sign of Traditional Taste.*
+## 8. Technical Requirements
 
-Rooted in authentic flavours and traditional food values, Saboo Foods brings the taste of tradition to modern households.
+- Work within the existing React + TypeScript project.
+- Reuse existing components wherever possible.
+- Do not duplicate the navbar implementation unnecessarily.
+- Keep responsive styles organized and maintainable.
+- Do not break existing backend APIs or integrations.
+- Do not break the working contact form or Google Workspace SMTP integration.
+- Do not reintroduce Coming Soon functionality.
+- Do not create unnecessary project folders.
+- Keep the existing development workflow.
 
-**Just 1 More**
-
-*The Crisp Side of Tradition.*
-
-Created for those irresistible moments when one bite is never enough. Just 1 More brings the joy of crispy, delicious snacking to every occasion.
-
-### Closing statement
-
-From a small beginning in 1953 to a new vision born in Nagpur, the Saboo journey continues — with tradition in our roots and innovation in our future.
-
-## 4. Our Story Page Design Direction
-
-Create a professional, visually engaging, premium-looking page that fits seamlessly into the existing Saboo Foods website.
-
-Suggested content structure:
-
-1. **Hero section**
-   - Our Story label.
-   - Main heading: "A Legacy of Trust. A Passion for Taste. A Vision for Tomorrow."
-   - A suitable existing brand or business image, if available.
-   - A clean, elegant introduction.
-
-2. **Our journey**
-   - Present the 1953 Saboo Kirana beginning.
-   - Highlight the 2018 Saboo Mart expansion.
-   - Explain the transition into food packaging and manufacturing.
-   - Use a clear timeline or milestone layout if it fits the existing design language.
-
-3. **A New Generation. A New Vision.**
-   - Introduce Mr. Yogesh Saboo using the supplied content.
-   - Highlight the next-generation vision and the connection to the family's business legacy.
-   - Use an appropriate existing photograph only if one is available in the project assets.
-
-4. **Our Brands, Our Promise**
-   - Create two visually distinct brand sections or cards:
-     - Saboo Foods Nagpur – The Sign of Traditional Taste.
-     - Just 1 More – The Crisp Side of Tradition.
-   - Use existing brand logos and product images if available.
-   - Do not create fake logos or use unrelated stock images.
-
-5. **Closing section**
-   - Display the closing statement prominently.
-   - Provide a clear link or button to explore the products or return to the homepage.
-
-### Design restrictions
-
-- Follow the existing website's design system.
-- Reuse existing fonts, colors, buttons, image treatments, and spacing conventions.
-- The Our Story page should feel like a natural part of the existing website, not a separate template.
-- Do not overload the page with animations.
-- Ensure the entire page is responsive on mobile, tablet, laptop, and desktop.
-- Use available assets wherever relevant. If a suitable image is unavailable, create an elegant layout that works without it instead of inserting random imagery.
-
-## 5. Navigation and Website Integration
-
-- Add an Our Story link to the existing header navigation.
-- Ensure the link navigates to the correct Our Story route.
-- Add the Our Story link to the footer if appropriate.
-- Ensure active navigation states work correctly.
-- Verify that all existing navigation links still work.
-- Ensure the page has an appropriate browser title and meta description.
-- Maintain the website's existing SEO structure.
-
-## 6. Preserve Existing Functionality
-
-Do not break or remove existing features while making these changes.
-
-In particular:
-- Preserve the working contact form.
-- Preserve the existing Node.js/Express/TypeScript and Nodemailer Google Workspace SMTP integration.
-- Keep the existing API endpoint and email delivery configuration working.
-- Do not expose SMTP credentials or other secrets in frontend code.
-- Preserve all existing product and business information.
-- Preserve existing backend APIs and database connections.
-- Do not replace real product images with dummy images.
-- Do not introduce unnecessary dependencies.
-
-Keep the current project architecture. Do not create an unnecessary root-level `server/` or `dist-server/` folder. Keep application source organized within `src/`, with server-only code isolated in `src/backend/` and executed in a Node.js environment.
-
-There must continue to be one straightforward development command:
+Continue using the existing command:
 
 `npm run dev`
 
-## 7. Final Testing and Verification
+## 9. Final Mandatory Verification
 
-After implementation:
+Do not consider this task complete just because CSS changes have been made.
 
-1. Run the project using the existing development command.
-2. Verify that the actual homepage opens without a Coming Soon redirect.
-3. Test all existing website routes.
-4. Test the new Our Story page.
-5. Test the header and footer navigation.
-6. Test the contact form and verify that the existing email integration has not been broken.
-7. Test the entire website at all specified viewport widths.
-8. Check for horizontal overflow, overlapping elements, broken images, incorrect spacing, and clipped content.
-9. Inspect both mobile and desktop layouts using browser-based visual testing.
-10. Fix all issues found instead of merely reporting them.
+Before finishing:
 
-### Final deliverable
+1. Start the application.
+2. Open the homepage.
+3. Reproduce the attached Android screenshot's viewport.
+4. Confirm that the navbar no longer gets cut off.
+5. Confirm that the hamburger icon is visible and functional.
+6. Test all specified mobile, tablet, laptop, and desktop widths.
+7. Check the Our Story and Contact pages too.
+8. Fix every responsive issue discovered.
+9. Recheck the desktop design to ensure it has not been damaged.
+10. Check the browser console for errors.
 
-Complete the implementation in the existing project.
+### Final acceptance criteria
 
-At the end, provide a concise report covering:
-- Coming Soon functionality removed.
-- Website routes accessible.
-- Our Story page created and integrated.
-- Responsive improvements completed.
-- Viewports tested.
-- Existing contact form and backend functionality verified.
-- Any remaining issues, if there are any.
+The work is complete only when:
 
-**Most important:** Preserve the existing website's visual identity, make the entire website genuinely responsive, and create a polished Our Story page using the exact company history and brand content provided above.
+- The mobile navbar displays the logo and hamburger icon correctly.
+- No navigation element is cut off.
+- The mobile menu works correctly on touch devices.
+- Every website page is responsive.
+- The website works on iPhones, Android phones, iPads, MacBooks, Windows laptops, and desktop monitors.
+- There is no unintended horizontal scrolling.
+- The existing visual design is preserved.
+- Existing website functionality continues working.
+
+**Do not stop after fixing the navbar. Complete the entire responsive audit and fix all discovered issues. Do not mark any device as tested unless you have actually tested it.**

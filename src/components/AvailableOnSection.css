@@ -63,6 +63,28 @@
   }
 
   .available-logos {
-    gap: 32px 44px;
+    gap: 28px 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .available-logos {
+    gap: 22px 26px;
+  }
+
+  .available-logo-img {
+    height: 40px;
+  }
+
+  .available-logo-amazon {
+    height: 36px;
+  }
+
+  .available-logo-flipkart {
+    height: 34px;
+  }
+
+  .available-logo-zepto {
+    height: 44px;
   }
 }

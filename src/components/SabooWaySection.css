@@ -91,7 +91,7 @@
 
 .sabooway-title {
   font-family: var(--font-serif);
-  font-size: 56px;
+  font-size: clamp(34px, 4.6vw, 56px);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -151,9 +151,15 @@
 }
 
 @media (max-width: 480px) {
+  .sabooway-visual-card {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
   .sabooway-caption-badge {
-    font-size: 16px;
-    left: 16px;
-    bottom: 16px;
+    font-size: 15px;
+    padding: 8px 12px;
+    left: 12px;
+    bottom: 12px;
   }
 }

@@ -51,8 +51,8 @@ a {
   max-width: calc(var(--container-max) + 48px);
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(16px, 3vw, 24px);
-  padding-right: clamp(16px, 3vw, 24px);
+  padding-left: max(clamp(16px, 3vw, 24px), env(safe-area-inset-left));
+  padding-right: max(clamp(16px, 3vw, 24px), env(safe-area-inset-right));
 }
 
 .eyebrow {
@@ -70,6 +70,7 @@ a {
   align-items: center;
   justify-content: center;
   gap: 10px;
+  min-height: 44px;
   background-color: var(--color-coral);
   color: #ffffff;
   border: none;

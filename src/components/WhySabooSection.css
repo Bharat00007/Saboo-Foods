@@ -18,7 +18,7 @@
 
 .whysaboo-title {
   font-family: var(--font-serif);
-  font-size: 62px;
+  font-size: clamp(32px, 5vw, 62px);
   font-weight: 600;
   line-height: 1.03;
   letter-spacing: -0.02em;
