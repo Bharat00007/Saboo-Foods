@@ -6,6 +6,7 @@ import './ContactFooterSection.css';
 
 interface ContactFooterSectionProps {
   prefilledMessage?: string;
+  onNavigateOurStory?: () => void;
 }
 
 const INDIAN_PHONE_REGEX = /^(?:\+91|91|0)?[6-9]\d{9}$/;
@@ -13,6 +14,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
   prefilledMessage,
+  onNavigateOurStory,
 }) => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -280,13 +282,22 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
         <footer className="site-footer">
           <p className="footer-copy">© 2026 Saboo Foods. All rights reserved.</p>
           <nav className="footer-nav" aria-label="Footer navigation">
-            <a href="#products" className="footer-link">
+            <a href="/#products" className="footer-link">
               Products
             </a>
-            <a href="#our-story" className="footer-link">
+            <a
+              href="/our-story"
+              className="footer-link"
+              onClick={(e) => {
+                if (onNavigateOurStory) {
+                  e.preventDefault();
+                  onNavigateOurStory();
+                }
+              }}
+            >
               Our story
             </a>
-            <a href="#contact" className="footer-link">
+            <a href="/#contact" className="footer-link">
               Contact
             </a>
           </nav>

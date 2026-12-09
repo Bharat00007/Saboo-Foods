@@ -10,131 +10,137 @@ import { VideoReelsSection } from '@/components/VideoReelsSection';
 import { WhySabooSection } from '@/components/WhySabooSection';
 import { ContactFooterSection } from '@/components/ContactFooterSection';
 import { ProductModal, ReelModal } from '@/components/Modal';
-import { ComingSoonPage } from '@/pages/ComingSoonPage';
-import {
-  isSiteLive,
-  launchConfig as initialLaunchConfig,
-  LaunchConfig,
-} from '@/config/launchConfig';
+import { OurStoryPage } from '@/pages/OurStoryPage';
 import { ProductItem, VideoReelItem } from '@/types';
 
-interface LaunchStatusResponse {
-  isLive: boolean;
-  comingSoonEnabled: boolean;
-  launchDateTime: string | null;
-  timezone: 'Asia/Kolkata';
-  serverNow: number;
+const HOME_TITLE = 'Saboo Foods — The crisp side of tradition';
+const HOME_DESCRIPTION =
+  'Familiar flavours, carefully made. Discover Saboo Foods’ range of papads and savouries created to bring an honest, satisfying crunch to every meal.';
+
+const STORY_TITLE = 'Our Story — Saboo Foods';
+const STORY_DESCRIPTION =
+  'From Saboo Kirana in 1953 to Saboo Mart in 2018 and Saboo Foods Nagpur & Just 1 More — discover the Saboo family legacy.';
+
+function normalizePath(pathname: string): string {
+  const trimmed = pathname.replace(/\/+$/, '') || '/';
+  return trimmed === '/our-story' ? '/our-story' : '/';
 }
 
-const LIVE_TITLE = 'Saboo Foods — The crisp side of tradition';
-const COMING_SOON_TITLE = 'Saboo Foods — Coming Soon';
+function updateDocumentMeta(path: string): void {
+  const isStory = path === '/our-story';
+  document.title = isStory ? STORY_TITLE : HOME_TITLE;
 
-function updateSeoMeta(live: boolean): void {
-  document.title = live ? LIVE_TITLE : COMING_SOON_TITLE;
-
-  let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
-  if (!live) {
-    if (!robotsMeta) {
-      robotsMeta = document.createElement('meta');
-      robotsMeta.name = 'robots';
-      document.head.appendChild(robotsMeta);
-    }
-    robotsMeta.content = 'noindex, nofollow';
-  } else if (robotsMeta) {
-    robotsMeta.content = 'index, follow';
+  let descMeta = document.querySelector<HTMLMetaElement>(
+    'meta[name="description"]'
+  );
+  if (!descMeta) {
+    descMeta = document.createElement('meta');
+    descMeta.name = 'description';
+    document.head.appendChild(descMeta);
   }
+  descMeta.content = isStory ? STORY_DESCRIPTION : HOME_DESCRIPTION;
 }
 
 export const App: React.FC = () => {
-  const [config, setConfig] = useState<LaunchConfig>(initialLaunchConfig);
-  const [serverOffsetMs, setServerOffsetMs] = useState<number>(0);
-  const [isLive, setIsLive] = useState<boolean>(() =>
-    isSiteLive(Date.now(), initialLaunchConfig)
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    normalizePath(window.location.pathname)
   );
-
-  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(
+    null
+  );
   const [selectedReel, setSelectedReel] = useState<VideoReelItem | null>(null);
   const [prefilledMessage, setPrefilledMessage] = useState<string>('');
 
-  const syncLaunchStatus = useCallback(async () => {
-    try {
-      const response = await fetch('/api/launch-status', {
-        cache: 'no-store',
-      });
-      if (!response.ok) return;
-      const data = (await response.json()) as LaunchStatusResponse;
-      const offset = data.serverNow - Date.now();
-      setServerOffsetMs(offset);
-      setConfig({
-        comingSoonEnabled: data.comingSoonEnabled,
-        launchDateTime: data.launchDateTime,
-        timezone: data.timezone || 'Asia/Kolkata',
-      });
-      setIsLive(data.isLive);
-    } catch {
-      // Fallback to local config evaluation if status endpoint is temporarily unreachable
-      setIsLive(isSiteLive(Date.now() + serverOffsetMs, config));
-    }
-  }, [config, serverOffsetMs]);
-
   useEffect(() => {
-    void syncLaunchStatus();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const handlePopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   useEffect(() => {
-    updateSeoMeta(isLive);
-    if (isLive && window.location.pathname !== '/') {
-      window.history.replaceState(null, '', '/');
-    }
-  }, [isLive]);
+    updateDocumentMeta(currentPath);
+  }, [currentPath]);
 
-  const handleCountdownComplete = useCallback(() => {
-    void syncLaunchStatus();
-    if (isSiteLive(Date.now() + serverOffsetMs, config)) {
-      setIsLive(true);
-      if (window.location.pathname !== '/') {
-        window.history.replaceState(null, '', '/');
+  const navigateToHome = useCallback(
+    (sectionId?: string) => {
+      if (currentPath !== '/') {
+        window.history.pushState(null, '', sectionId ? `/#${sectionId}` : '/');
+        setCurrentPath('/');
+        if (sectionId) {
+          window.setTimeout(() => {
+            document
+              .getElementById(sectionId)
+              ?.scrollIntoView({ behavior: 'smooth' });
+          }, 60);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
       }
-    }
-  }, [config, serverOffsetMs, syncLaunchStatus]);
 
-  const scrollToContact = (customMessage?: string) => {
-    if (customMessage) {
-      setPrefilledMessage(customMessage);
-    }
-    const el = document.getElementById('contact');
-    el?.scrollIntoView({ behavior: 'smooth' });
-  };
+      if (sectionId) {
+        document
+          .getElementById(sectionId)
+          ?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [currentPath]
+  );
 
-  if (!isLive) {
-    return (
-      <ComingSoonPage
-        config={config}
-        serverOffsetMs={serverOffsetMs}
-        onCountdownComplete={handleCountdownComplete}
-      />
-    );
-  }
+  const navigateToOurStory = useCallback(() => {
+    if (currentPath !== '/our-story') {
+      window.history.pushState(null, '', '/our-story');
+      setCurrentPath('/our-story');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [currentPath]);
+
+  const scrollToContact = useCallback(
+    (customMessage?: string) => {
+      if (customMessage) {
+        setPrefilledMessage(customMessage);
+      }
+      navigateToHome('contact');
+    },
+    [navigateToHome]
+  );
 
   return (
     <div className="page-shell">
-      <Header onEnquireClick={() => scrollToContact()} />
+      <Header
+        currentPath={currentPath}
+        onNavigateHome={navigateToHome}
+        onNavigateOurStory={navigateToOurStory}
+        onEnquireClick={() => scrollToContact()}
+      />
 
       <main>
-        <Hero />
-        <MarqueeStrip />
-        <CollectionSection onSelectProduct={setSelectedProduct} />
-        <JustOneMoreSection
-          onSelectChip={(name) =>
-            scrollToContact(`I would like to enquire about ${name}.`)
-          }
-        />
-        <AvailableOnSection />
-        <SabooWaySection onTalkToTeam={() => scrollToContact()} />
-        <VideoReelsSection onSelectReel={setSelectedReel} />
-        <WhySabooSection />
-        <ContactFooterSection prefilledMessage={prefilledMessage} />
+        {currentPath === '/our-story' ? (
+          <OurStoryPage onNavigateHome={navigateToHome} />
+        ) : (
+          <>
+            <Hero />
+            <MarqueeStrip />
+            <CollectionSection onSelectProduct={setSelectedProduct} />
+            <JustOneMoreSection
+              onSelectChip={(name) =>
+                scrollToContact(`I would like to enquire about ${name}.`)
+              }
+            />
+            <AvailableOnSection />
+            <SabooWaySection onTalkToTeam={() => scrollToContact()} />
+            <VideoReelsSection onSelectReel={setSelectedReel} />
+            <WhySabooSection />
+            <ContactFooterSection
+              prefilledMessage={prefilledMessage}
+              onNavigateOurStory={navigateToOurStory}
+            />
+          </>
+        )}
       </main>
 
       <ProductModal

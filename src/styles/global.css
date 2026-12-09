@@ -10,6 +10,8 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -18,7 +20,13 @@ body {
   color: var(--color-ink);
   background-color: var(--bg-white);
   overflow-x: hidden;
+  max-width: 100%;
   line-height: 1.5;
+}
+
+.page-shell {
+  width: 100%;
+  overflow-x: hidden;
 }
 
 img {
@@ -43,8 +51,8 @@ a {
   max-width: calc(var(--container-max) + 48px);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: clamp(16px, 3vw, 24px);
+  padding-right: clamp(16px, 3vw, 24px);
 }
 
 .eyebrow {

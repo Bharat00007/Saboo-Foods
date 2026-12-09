@@ -113,7 +113,7 @@
   }
 
   .reels-wrapper {
-    gap: 12px;
+    gap: 10px;
   }
 
   .reels-grid {
@@ -126,6 +126,20 @@
   }
 
   .reel-thumb {
-    height: 250px;
+    height: 240px;
+  }
+}
+
+@media (max-width: 440px) {
+  .reels-grid {
+    grid-template-columns: minmax(0, 230px);
+  }
+
+  .reel-card:nth-child(n + 2) {
+    display: none;
+  }
+
+  .reel-thumb {
+    height: 260px;
   }
 }

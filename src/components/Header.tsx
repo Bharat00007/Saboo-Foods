@@ -5,20 +5,46 @@ import wordmarkImg from '@assets/2 4.png';
 import './Header.css';
 
 interface HeaderProps {
+  currentPath: string;
+  onNavigateHome: (sectionId?: string) => void;
+  onNavigateOurStory: () => void;
   onEnquireClick: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onEnquireClick }) => {
+export const Header: React.FC<HeaderProps> = ({
+  currentPath,
+  onNavigateHome,
+  onNavigateOurStory,
+  onEnquireClick,
+}) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleNavClick = () => {
+  const isOurStoryActive = currentPath === '/our-story';
+
+  const handleHomeLink = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId?: string
+  ) => {
+    e.preventDefault();
     setMenuOpen(false);
+    onNavigateHome(sectionId);
+  };
+
+  const handleOurStoryLink = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    onNavigateOurStory();
   };
 
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a href="#top" className="header-logo" aria-label="Saboo Foods Home">
+        <a
+          href="/"
+          className="header-logo"
+          aria-label="Saboo Foods Home"
+          onClick={(e) => handleHomeLink(e)}
+        >
           <img src={emblemImg} alt="Saboo Foods emblem" className="logo-emblem" />
           <span className="logo-wordmark-wrap">
             <img src={wordmarkImg} alt="Saboo Foods" className="logo-wordmark" />
@@ -26,16 +52,33 @@ export const Header: React.FC<HeaderProps> = ({ onEnquireClick }) => {
         </a>
 
         <nav className="header-nav" aria-label="Primary navigation">
-          <a href="#products" className="nav-link">
+          <a
+            href="/#products"
+            className="nav-link"
+            onClick={(e) => handleHomeLink(e, 'products')}
+          >
             Products
           </a>
-          <a href="#our-story" className="nav-link">
+          <a
+            href="/our-story"
+            className={`nav-link ${isOurStoryActive ? 'is-active' : ''}`}
+            aria-current={isOurStoryActive ? 'page' : undefined}
+            onClick={handleOurStoryLink}
+          >
             Our story
           </a>
-          <a href="#why-saboo" className="nav-link">
+          <a
+            href="/#why-saboo"
+            className="nav-link"
+            onClick={(e) => handleHomeLink(e, 'why-saboo')}
+          >
             Why Saboo
           </a>
-          <a href="#contact" className="nav-link">
+          <a
+            href="/#contact"
+            className="nav-link"
+            onClick={(e) => handleHomeLink(e, 'contact')}
+          >
             Contact
           </a>
         </nav>
@@ -64,16 +107,33 @@ export const Header: React.FC<HeaderProps> = ({ onEnquireClick }) => {
 
       {menuOpen && (
         <div className="mobile-drawer">
-          <a href="#products" className="mobile-nav-link" onClick={handleNavClick}>
+          <a
+            href="/#products"
+            className="mobile-nav-link"
+            onClick={(e) => handleHomeLink(e, 'products')}
+          >
             Products
           </a>
-          <a href="#our-story" className="mobile-nav-link" onClick={handleNavClick}>
+          <a
+            href="/our-story"
+            className={`mobile-nav-link ${isOurStoryActive ? 'is-active' : ''}`}
+            aria-current={isOurStoryActive ? 'page' : undefined}
+            onClick={handleOurStoryLink}
+          >
             Our story
           </a>
-          <a href="#why-saboo" className="mobile-nav-link" onClick={handleNavClick}>
+          <a
+            href="/#why-saboo"
+            className="mobile-nav-link"
+            onClick={(e) => handleHomeLink(e, 'why-saboo')}
+          >
             Why Saboo
           </a>
-          <a href="#contact" className="mobile-nav-link" onClick={handleNavClick}>
+          <a
+            href="/#contact"
+            className="mobile-nav-link"
+            onClick={(e) => handleHomeLink(e, 'contact')}
+          >
             Contact
           </a>
           <button

@@ -2,34 +2,19 @@ import express, { Express, Request, Response } from 'express';
 import type { Transporter } from 'nodemailer';
 import fs from 'node:fs';
 import path from 'node:path';
-import {
-  isSiteLive,
-  launchConfig as defaultLaunchConfig,
-  LaunchConfig,
-} from '../config/launchConfig.js';
 import { createSmtpTransporter, getSmtpConfig } from './config/smtp.js';
 import { createRateLimiter } from './contact/rateLimiter.js';
 import { validateContactPayload } from './contact/validation.js';
 import { buildEnquiryEmail } from './email/emailTemplate.js';
-import {
-  applyComingSoonSeoHtml,
-  getLaunchStatus,
-  getRetryAfterSeconds,
-} from './launch/launchGate.js';
 
 export interface AppDependencies {
   transporter?: Transporter;
-  launchConfig?: LaunchConfig;
-  now?: () => number;
 }
 
 export function createApp(deps?: AppDependencies): Express {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '32kb' }));
-
-  const effectiveLaunchConfig = deps?.launchConfig ?? defaultLaunchConfig;
-  const getNow = deps?.now ?? (() => Date.now());
 
   const contactRateLimiter = createRateLimiter({
     windowMs: 15 * 60 * 1000,
@@ -40,25 +25,7 @@ export function createApp(deps?: AppDependencies): Express {
     res.json({ status: 'ok' });
   });
 
-  app.get('/api/launch-status', (_req: Request, res: Response) => {
-    res.setHeader('Cache-Control', 'no-store');
-    res.json(getLaunchStatus(getNow(), effectiveLaunchConfig));
-  });
-
   app.post('/api/contact', contactRateLimiter, async (req: Request, res: Response) => {
-    const nowMs = getNow();
-    if (!isSiteLive(nowMs, effectiveLaunchConfig)) {
-      res.setHeader(
-        'Retry-After',
-        String(getRetryAfterSeconds(nowMs, effectiveLaunchConfig))
-      );
-      res.status(503).json({
-        success: false,
-        message: 'Website is currently in Coming Soon mode.',
-      });
-      return;
-    }
-
     console.info('[contact] POST /api/contact received');
     const validation = validateContactPayload(req.body);
 
@@ -144,30 +111,13 @@ export function createApp(deps?: AppDependencies): Express {
   const distDir = path.resolve(process.cwd(), 'dist');
   if (fs.existsSync(distDir)) {
     const indexHtmlPath = path.join(distDir, 'index.html');
-    app.use(express.static(distDir, { index: false }));
-
+    app.use(express.static(distDir));
     app.use((req: Request, res: Response, next) => {
       if (req.method !== 'GET' || req.path.startsWith('/api/')) {
         next();
         return;
       }
-
-      const nowMs = getNow();
-      const rawHtml = fs.readFileSync(indexHtmlPath, 'utf8');
-
-      if (!isSiteLive(nowMs, effectiveLaunchConfig)) {
-        res.status(503);
-        res.setHeader(
-          'Retry-After',
-          String(getRetryAfterSeconds(nowMs, effectiveLaunchConfig))
-        );
-        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-        res.setHeader('Cache-Control', 'no-store');
-        res.type('html').send(applyComingSoonSeoHtml(rawHtml));
-        return;
-      }
-
-      res.type('html').send(rawHtml);
+      res.sendFile(indexHtmlPath);
     });
   }
 

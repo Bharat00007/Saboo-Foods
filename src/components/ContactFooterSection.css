@@ -229,11 +229,22 @@
 
 @media (max-width: 560px) {
   .contact-card {
-    padding: 28px 22px;
+    padding: 28px 20px;
   }
 
   .form-row-two {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .footer-nav {
+    gap: 22px;
+    flex-wrap: wrap;
   }
 }

@@ -55,8 +55,13 @@
   transition: color 0.15s ease;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.is-active {
   color: var(--color-coral);
+}
+
+.nav-link.is-active {
+  font-weight: 600;
 }
 
 .header-actions {
@@ -101,8 +106,16 @@
   font-size: 15px;
   font-weight: 500;
   color: var(--color-ink);
-  padding: 6px 0;
+  padding: 10px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
   border-bottom: 1px solid rgba(235, 231, 222, 0.7);
+}
+
+.mobile-nav-link.is-active {
+  color: var(--color-coral);
+  font-weight: 600;
 }
 
 .mobile-cta {
@@ -124,5 +137,19 @@
 
   .mobile-menu-toggle {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 420px) {
+  .logo-emblem {
+    height: 36px;
+  }
+
+  .logo-wordmark-wrap {
+    height: 24px;
+  }
+
+  .logo-wordmark {
+    height: 34px;
   }
 }

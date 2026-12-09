@@ -145,26 +145,24 @@
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 36px;
   }
 
   .hero-title {
-    font-size: 48px;
+    font-size: clamp(36px, 9.5vw, 48px);
   }
 
   .hero-visual {
-    max-width: 500px;
+    max-width: 480px;
     margin: 0 auto;
-    height: 350px;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-title {
-    font-size: 40px;
+    height: clamp(230px, 65vw, 340px);
   }
 
-  .hero-visual {
-    height: 280px;
+  .hero-bowl-banana {
+    left: 0;
+  }
+
+  .hero-bowl-katran {
+    right: 0;
   }
 }

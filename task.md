@@ -1,286 +1,245 @@
-# MASTER TASK: Saboo Foods – Coming Soon Landing Page & Scheduled Website Launch
+# Saboo Foods Website – Responsive Optimization, Launch Cleanup & Our Story Page
 
-Act as a senior full-stack developer and UI/UX designer.
+Work on the existing Saboo Foods website project. First inspect the complete project structure, existing implementation, routes, components, styles, assets, and configuration. Then implement the requirements below carefully.
 
-I want to implement a temporary **Coming Soon / Website Launch Countdown** experience for the Saboo Foods website.
+## 1. Remove the Coming Soon Page Completely
 
-The purpose is to keep the entire main website inaccessible to public visitors until the official launch date and time.
-
-Until the launch time arrives, visitors must see ONLY the Coming Soon page.
-
-Once the configured launch date and time arrive, the website should automatically become fully accessible without requiring manual intervention.
-
-IMPORTANT: For now, implement the complete Coming Soon page and countdown functionality. I will provide the exact launch date and time later.
-
----
-
-## 1. Website Access Control – Highest Priority
-
-Implement a global website launch mode.
-
-There must be two states:
-
-**STATE 1: COMING SOON MODE**
-
-Before the official launch date and time:
-
-- Display only the Coming Soon page.
-- Hide the existing homepage.
-- Hide all product pages.
-- Hide the About Us page.
-- Hide the Our Story page.
-- Hide the Contact Us page.
-- Hide all other public website pages.
-- Prevent direct access to internal website routes.
-- Prevent visitors from accessing the main website through manually entered URLs.
-- Ensure refreshing the browser does not bypass Coming Soon mode.
-- Ensure search engines and social previews do not expose unfinished website content.
-
-Every public route must redirect to or render the Coming Soon page.
-
-**STATE 2: LIVE WEBSITE MODE**
-
-Once the official launch date and time are reached:
-
-- Automatically disable Coming Soon mode.
-- Make the complete existing website accessible.
-- Restore all original routes and pages.
-- Restore all existing website functionality.
-- Do not require a manual deployment or code change at launch time.
-
-The transition must happen automatically based on the configured launch timestamp.
-
-## 2. Coming Soon Page – UI Design
-
-Create one premium, visually appealing, professional Coming Soon landing page for Saboo Foods.
-
-Use the existing project assets, branding, logos, colors, and available fonts.
-
-The page should communicate that Saboo Foods is preparing for its official launch.
-
-Design direction:
-
-- Premium food/snack brand aesthetic.
-- Modern, minimal, elegant visual design.
-- Warm and inviting appearance.
-- Strong typography and visual hierarchy.
-- Beautiful use of the existing Saboo Foods branding.
-- Smooth and subtle animations.
-- Fully responsive across desktop, tablet, and mobile.
-
-Do not redesign the existing main website.
-
-This is a separate temporary launch experience.
-
-## 3. Page Content
-
-Use the following initial content:
-
-Brand: SABOO FOODS
-
-Main Heading:
-
-**Something Delicious Is Coming!**
-
-Supporting Text:
-
-"We've been working behind the scenes to bring you something special. A new snacking experience, crafted with passion and made to bring a little more joy to your everyday moments."
-
-Location / Brand Identity:
-
-"Rooted in Nagpur. Made for snack lovers everywhere."
-
-Launch Message:
-
-"Get ready. We're almost there!"
-
-Use a professional typography combination that matches the existing Saboo Foods branding.
-
-Do not invent business history, manufacturing claims, certifications, or product claims.
-
-## 4. Countdown Timer
-
-Create a prominent live countdown timer.
-
-Display four countdown units:
-
-- DAYS
-- HOURS
-- MINUTES
-- SECONDS
-
-Example visual:
-
-00 DAYS : 12 HOURS : 45 MINUTES : 30 SECONDS
+The website has already officially launched. Remove the Coming Soon experience and make the actual website accessible to all visitors.
 
 Requirements:
+- Remove the Coming Soon page and its route.
+- Remove all Coming Soon redirects, conditional rendering, access restrictions, countdown timers, and launch-date checks.
+- Remove the `comingSoonEnabled` and `launchDateTime` logic wherever it is used.
+- Remove any server-side, middleware, hosting, or routing restrictions that prevent visitors from accessing the actual website.
+- Ensure the homepage loads directly when someone visits the domain.
+- Ensure every existing page is accessible through its normal URL, including direct navigation, refresh, and bookmarked links.
+- Remove Coming Soon-specific components, styles, and unused code only after confirming they are no longer referenced.
+- Do not delete or modify unrelated website functionality, content, assets, or data.
 
-- Update the countdown every second.
-- Use the official launch timestamp as the countdown target.
-- Calculate the remaining time accurately.
-- Handle timezone correctly.
-- Use Asia/Kolkata (IST) as the default timezone.
-- Avoid browser-dependent timezone errors.
-- Ensure the timer works correctly after refreshing the page.
-- Do not hardcode a fake launch date.
-- Do not start the countdown using an arbitrary duration.
+**Important:** Do not replace the Coming Soon page with another temporary page. The real, fully functional Saboo Foods website must be publicly accessible.
 
-For now, create a centralized launch configuration with the launch timestamp left unconfigured.
+## 2. Complete Website Responsiveness
 
-When the timestamp is not configured, show:
+I have already provided a prompt for responsive design. Now implement and verify the responsiveness across the entire existing website.
 
-"OUR BIG DAY IS APPROACHING"
+Do not limit the work to the homepage. Audit every existing page, section, component, and interaction.
 
-And display an attractive Coming Soon state instead of a fake countdown.
+Pages and components to check include:
+- Homepage
+- Header and navigation
+- Hero section
+- Product sections and product cards
+- Product detail pages, if present
+- Our Story page
+- About sections
+- Contact page and contact form
+- Footer
+- All dropdowns, menus, modals, and interactive elements
 
-I will provide the exact launch date and time later.
+### Required device widths
 
-## 5. Automatic Website Activation
+Test the website at these viewport widths:
 
-When the countdown reaches zero:
+- 320px
+- 360px
+- 375px
+- 390px
+- 430px
+- 600px
+- 768px
+- 1024px
+- 1280px
+- 1440px
+- 1920px
 
-1. Update the launch state to LIVE.
-2. Disable Coming Soon mode.
-3. Allow access to the original website.
-4. Automatically redirect visitors to the main homepage.
-5. Ensure visitors already viewing the Coming Soon page are also redirected.
-6. Ensure subsequent visits open the actual website.
+Also test intermediate widths to identify layout-breaking transitions.
 
-The launch state must be consistent across visitors and devices.
+### Responsive requirements
 
-Do not rely exclusively on client-side JavaScript to control website access.
+- Mobile-first responsive implementation.
+- No horizontal scrolling or unintended overflow.
+- No overlapping, clipped, or hidden text.
+- Images must scale correctly without distortion.
+- Product grids must adapt naturally to available screen width.
+- Navigation must work properly on mobile, tablet, and desktop.
+- Use a suitable mobile navigation menu where necessary.
+- Typography, spacing, padding, and margins must adapt to different screen sizes.
+- Buttons and interactive elements must have comfortable touch targets.
+- Forms must fit smaller screens and remain easy to use.
+- Long headings and paragraphs must wrap correctly.
+- Footer columns must stack appropriately on mobile.
+- Maintain appropriate image aspect ratios and object positioning.
+- Ensure the layout looks intentional at both small and large screen sizes.
 
-Implement the access restriction at the server, hosting, or edge-routing level wherever the current deployment platform supports it.
+### Preserve the existing design
 
-If the current hosting setup is static-only, identify the limitation and implement the appropriate hosting-level redirect or access-control configuration. Do not claim the website is protected if only the frontend is hiding its pages.
+This is extremely important:
 
-## 6. Launch Configuration
+- Do not redesign the website.
+- Do not change the existing brand identity.
+- Do not introduce new colors, fonts, visual effects, or unnecessary animations.
+- Do not replace existing images or assets with random alternatives.
+- Do not change the desktop design unnecessarily.
+- Preserve the original Figma-inspired visual appearance, spacing, typography, colors, imagery, and overall layout.
+- Make only the adjustments required to achieve a polished responsive experience.
 
-Create one centralized configuration for the launch.
+Use CSS Grid, Flexbox, fluid sizing, appropriate breakpoints, and `clamp()` where useful. Avoid excessive fixed widths and heights that break on smaller screens.
 
-Suggested configuration:
+## 3. Create a Complete Our Story Page
 
-```ts
-export const launchConfig = {
-  comingSoonEnabled: true,
-  launchDateTime: null,
-  timezone: "Asia/Kolkata"
-};
-```
+Create a dedicated **Our Story** page using the following content as the source of truth.
 
-The actual launch date and time will be provided later.
+The page must communicate the company's family-business legacy, its journey from 1953, its expansion into retail and food manufacturing, and the vision of the new generation.
 
-Keep the configuration easy to update.
+Use the exact facts, names, dates, locations, and brand descriptions supplied below. Do not invent additional historical details, awards, achievements, claims, or milestones.
 
-Once I provide the launch time, I should only need to update the centralized launch configuration.
+### Page content
 
-Do not scatter launch timestamps throughout multiple files.
+**Page title: Our Story**
 
-Use the server's trusted clock for access-control decisions.
+**Main heading: A Legacy of Trust. A Passion for Taste. A Vision for Tomorrow.**
 
-## 7. Responsive Design
+Our journey began in 1953 in Paratwada, Maharashtra, when our great-grandfather established Saboo Kirana, laying the foundation of a family business built on trust, quality, and customer relationships.
 
-The Coming Soon page must work perfectly on:
+Carrying this legacy forward, the family expanded its business journey in 2018 with Saboo Mart, our second venture, which went on to become our leading retail business.
 
-- Desktop
-- Laptop
-- Tablet
-- Android phones
-- iPhones
+But our vision was always bigger than wholesale and retail.
 
-Ensure:
+We wanted to take our understanding of traditional Indian tastes beyond the shop shelves and bring them directly into people's homes. This vision inspired our journey into food packaging and manufacturing.
 
-- No horizontal scrolling.
-- No overflowing countdown numbers.
-- Proper mobile typography.
-- Responsive spacing.
-- Correct image scaling.
-- Smooth animations.
-- Fast page loading.
+We began with papad, celebrating the authentic flavours and traditions that have been part of Indian households for generations. Encouraged by its success, we took our next step into the ready-to-eat snacks category with Just 1 More, introducing delicious and crispy banana chips.
 
-## 8. Project Architecture Requirements
+### A New Generation. A New Vision.
 
-Follow my existing React + TypeScript project structure.
+Taking this family legacy into a new era is Mr. Yogesh Saboo, a 22-year-old entrepreneur who started his journey from Nagpur, Maharashtra.
 
-Important existing requirements:
+With the vision and determination to build something of his own while honouring his family's entrepreneurial heritage, Yogesh founded Saboo Foods Nagpur and Just 1 More.
 
-- Do not create another project.
-- Do not create a separate root-level server folder.
-- Do not create a separate contact or landing-page application.
-- Keep frontend source code inside the existing src directory.
-- Keep server-only code, if needed, isolated within src/backend.
-- Do not expose server-side code to the browser bundle.
-- Do not generate dist-server.
-- Do not create duplicate configurations.
-- Reuse existing packages and configurations wherever possible.
+His vision combines the trust of a business legacy built over decades with the ambition, innovation, and energy of a new generation.
 
-The only development command I want to use is:
+Today, the journey continues — from a traditional kirana store to retail leadership, and from wholesale and retail to food manufacturing and packaged snacks.
+
+We believe that great taste never goes out of tradition; it simply finds new ways to reach people.
+
+And this is just the beginning.
+
+### Our Brands, Our Promise
+
+**Saboo Foods Nagpur**
+
+*The Sign of Traditional Taste.*
+
+Rooted in authentic flavours and traditional food values, Saboo Foods brings the taste of tradition to modern households.
+
+**Just 1 More**
+
+*The Crisp Side of Tradition.*
+
+Created for those irresistible moments when one bite is never enough. Just 1 More brings the joy of crispy, delicious snacking to every occasion.
+
+### Closing statement
+
+From a small beginning in 1953 to a new vision born in Nagpur, the Saboo journey continues — with tradition in our roots and innovation in our future.
+
+## 4. Our Story Page Design Direction
+
+Create a professional, visually engaging, premium-looking page that fits seamlessly into the existing Saboo Foods website.
+
+Suggested content structure:
+
+1. **Hero section**
+   - Our Story label.
+   - Main heading: "A Legacy of Trust. A Passion for Taste. A Vision for Tomorrow."
+   - A suitable existing brand or business image, if available.
+   - A clean, elegant introduction.
+
+2. **Our journey**
+   - Present the 1953 Saboo Kirana beginning.
+   - Highlight the 2018 Saboo Mart expansion.
+   - Explain the transition into food packaging and manufacturing.
+   - Use a clear timeline or milestone layout if it fits the existing design language.
+
+3. **A New Generation. A New Vision.**
+   - Introduce Mr. Yogesh Saboo using the supplied content.
+   - Highlight the next-generation vision and the connection to the family's business legacy.
+   - Use an appropriate existing photograph only if one is available in the project assets.
+
+4. **Our Brands, Our Promise**
+   - Create two visually distinct brand sections or cards:
+     - Saboo Foods Nagpur – The Sign of Traditional Taste.
+     - Just 1 More – The Crisp Side of Tradition.
+   - Use existing brand logos and product images if available.
+   - Do not create fake logos or use unrelated stock images.
+
+5. **Closing section**
+   - Display the closing statement prominently.
+   - Provide a clear link or button to explore the products or return to the homepage.
+
+### Design restrictions
+
+- Follow the existing website's design system.
+- Reuse existing fonts, colors, buttons, image treatments, and spacing conventions.
+- The Our Story page should feel like a natural part of the existing website, not a separate template.
+- Do not overload the page with animations.
+- Ensure the entire page is responsive on mobile, tablet, laptop, and desktop.
+- Use available assets wherever relevant. If a suitable image is unavailable, create an elegant layout that works without it instead of inserting random imagery.
+
+## 5. Navigation and Website Integration
+
+- Add an Our Story link to the existing header navigation.
+- Ensure the link navigates to the correct Our Story route.
+- Add the Our Story link to the footer if appropriate.
+- Ensure active navigation states work correctly.
+- Verify that all existing navigation links still work.
+- Ensure the page has an appropriate browser title and meta description.
+- Maintain the website's existing SEO structure.
+
+## 6. Preserve Existing Functionality
+
+Do not break or remove existing features while making these changes.
+
+In particular:
+- Preserve the working contact form.
+- Preserve the existing Node.js/Express/TypeScript and Nodemailer Google Workspace SMTP integration.
+- Keep the existing API endpoint and email delivery configuration working.
+- Do not expose SMTP credentials or other secrets in frontend code.
+- Preserve all existing product and business information.
+- Preserve existing backend APIs and database connections.
+- Do not replace real product images with dummy images.
+- Do not introduce unnecessary dependencies.
+
+Keep the current project architecture. Do not create an unnecessary root-level `server/` or `dist-server/` folder. Keep application source organized within `src/`, with server-only code isolated in `src/backend/` and executed in a Node.js environment.
+
+There must continue to be one straightforward development command:
 
 `npm run dev`
 
-Preserve the existing backend and contact form functionality.
+## 7. Final Testing and Verification
 
-## 9. SEO and Website Visibility
+After implementation:
 
-While Coming Soon mode is active:
+1. Run the project using the existing development command.
+2. Verify that the actual homepage opens without a Coming Soon redirect.
+3. Test all existing website routes.
+4. Test the new Our Story page.
+5. Test the header and footer navigation.
+6. Test the contact form and verify that the existing email integration has not been broken.
+7. Test the entire website at all specified viewport widths.
+8. Check for horizontal overflow, overlapping elements, broken images, incorrect spacing, and clipped content.
+9. Inspect both mobile and desktop layouts using browser-based visual testing.
+10. Fix all issues found instead of merely reporting them.
 
-- Use an appropriate Coming Soon page title.
-- Use a relevant meta description.
-- Return an appropriate HTTP 503 Service Unavailable response with a Retry-After header when supported by the hosting architecture.
-- Prevent unfinished public pages from being indexed.
-- Ensure old page URLs cannot reveal the original website.
+### Final deliverable
 
-Once the website launches, restore normal SEO metadata and indexing behavior.
+Complete the implementation in the existing project.
 
-## 10. Testing Requirements
+At the end, provide a concise report covering:
+- Coming Soon functionality removed.
+- Website routes accessible.
+- Our Story page created and integrated.
+- Responsive improvements completed.
+- Viewports tested.
+- Existing contact form and backend functionality verified.
+- Any remaining issues, if there are any.
 
-Before completing implementation, test the following:
-
-1. Open the website homepage.
-2. Open the website directly using a product URL.
-3. Open the Our Story URL.
-4. Open the Contact Us URL.
-5. Refresh the browser.
-6. Try accessing an old bookmarked URL.
-7. Confirm every public route displays only the Coming Soon page.
-8. Verify the countdown updates correctly.
-9. Test a simulated launch timestamp in the past.
-10. Test a simulated launch timestamp in the future.
-11. Verify automatic transition to the original website.
-12. Verify the contact form and all existing functionality work after launch.
-
-Use a temporary test timestamp for testing only. Do not leave it as the production launch time.
-
-## 11. Important Restrictions
-
-- Do not delete existing website pages.
-- Do not delete product data or assets.
-- Do not modify the existing website design.
-- Do not break existing backend APIs.
-- Do not remove the contact form implementation.
-- Do not change the domain configuration unnecessarily.
-- Do not make the main website accessible before the launch time.
-- Do not use a fake countdown.
-- Do not require a manual code change when the countdown expires.
-
-## 12. Final Deliverables
-
-After implementation, provide:
-
-1. Completed Coming Soon page.
-2. Live countdown timer.
-3. Centralized launch configuration.
-4. Global website access restriction.
-5. Automatic website activation mechanism.
-6. Responsive desktop and mobile design.
-7. Hosting/deployment requirements.
-8. Testing results.
-9. Exact file locations where the launch date and time will be configured.
-
-FINAL OBJECTIVE:
-
-Until the official launch time, the entire public-facing Saboo Foods website must remain inaccessible and visitors must see only the Coming Soon page.
-
-At the exact configured launch time, the original Saboo Foods website must automatically go live and become accessible to everyone.
-
-Implement the Coming Soon experience now. Leave the actual launch timestamp unconfigured until I provide it.
+**Most important:** Preserve the existing website's visual identity, make the entire website genuinely responsive, and create a polished Our Story page using the exact company history and brand content provided above.
