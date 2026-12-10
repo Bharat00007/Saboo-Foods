@@ -45,7 +45,13 @@ export function applyComingSoonSeoHtml(html: string): string {
     '<meta name="description" content="Something delicious is coming from Saboo Foods. Rooted in Nagpur. Made for snack lovers everywhere." />',
     '<meta property="og:title" content="Saboo Foods — Something Delicious Is Coming!" />',
     '<meta property="og:description" content="Rooted in Nagpur. Made for snack lovers everywhere. Get ready. We\'re almost there!" />',
+    '<meta name="twitter:title" content="Saboo Foods — Something Delicious Is Coming!" />',
+    '<meta name="twitter:description" content="Rooted in Nagpur. Made for snack lovers everywhere. Get ready. We\'re almost there!" />',
   ].join('\n    ');
 
-  return html.replace(/<title>[\s\S]*?<\/title>/i, comingSoonHeadTags);
+  return html
+    .replace(/<meta\s+name="description"[\s\S]*?\/>/gi, '')
+    .replace(/<meta\s+property="og:(?:title|description)"[\s\S]*?\/>/gi, '')
+    .replace(/<meta\s+name="twitter:(?:title|description)"[\s\S]*?\/>/gi, '')
+    .replace(/<title>[\s\S]*?<\/title>/i, comingSoonHeadTags);
 }
